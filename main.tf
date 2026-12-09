@@ -6,5 +6,15 @@ resource "azurerm_private_dns_cname_record" "private_dns_cname_records" {
   record              = each.value.record
   ttl                 = each.value.ttl
   tags                = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
